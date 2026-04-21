@@ -1,0 +1,21 @@
+include README.md
+include LICENSE
+include requirements.txt
+include requirements-dev.txt
+include pyproject.toml
+
+exclude setup.py
+exclude *.py[cod]
+exclude __pycache__/
+exclude .git*
+exclude .pytest_cache
+exclude .coverage
+exclude .mypy_cache
+exclude build/
+exclude dist/
+exclude *.egg-info/
+
+recursive-include dln2_gpio_wrapper *.py
+recursive-include dln2_gpio_wrapper *.typed
+recursive-exclude dln2_gpio_wrapper __pycache__
+recursive-exclude dln2_gpio_wrapper *.py[cod]

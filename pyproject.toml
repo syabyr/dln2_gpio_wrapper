@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dln2-gpio-wrapper"
+version = "0.1.0"
+authors = [
+    {name = "IPM Group", email = "contact@ipmgroup.dev"},
+]
+description = "A Python library for DLN2 GPIO adapters. Originally developed for Pico USB IO Board."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.7"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+]
+keywords = ["dln2", "gpio", "usb", "hardware", "driver"]
+dependencies = [
+    "pyusb>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov",
+    "black",
+    "flake8",
+    "mypy",
+    "build",
+]
+
+[project.scripts]
+dln2-gpio-info = "dln2_gpio_wrapper.examples.gpio_info:main"
+dln2-gpio-watch = "dln2_gpio_wrapper.examples.gpio_watch:main"
+dln2-gpio-toggle = "dln2_gpio_wrapper.examples.gpio_toggle:main"
+
+[project.urls]
+Homepage = "https://github.com/syabyr/dln2_gpio_wrapper"
+Documentation = "https://github.com/syabyr/dln2_gpio_wrapper#readme"
+Repository = "https://github.com/syabyr/dln2_gpio_wrapper.git"
+"Bug Tracker" = "https://github.com/syabyr/dln2_gpio_wrapper/issues"
+
+[tool.setuptools]
+packages = ["dln2_gpio_wrapper", "dln2_gpio_wrapper.examples"]
+
+[tool.setuptools.package-data]
+dln2_gpio_wrapper = ["py.typed"]
+
+[tool.black]
+line-length = 88
+target-version = ['py37', 'py38', 'py39', 'py310', 'py311']
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
